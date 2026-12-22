@@ -225,6 +225,7 @@ export function Footer() {
         <nav aria-label="Footer">
           <a href="#forecast">Forecast</a>
           <a href="#record">Data record</a>
+          <a href="#asia">Asia</a>
           <a href="#sources">Sources</a>
           <a href={REPO_URL} target="_blank" rel="noreferrer">
             GitHub

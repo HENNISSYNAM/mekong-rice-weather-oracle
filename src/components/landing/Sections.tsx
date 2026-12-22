@@ -1,7 +1,16 @@
 import { useMemo, useState } from "react";
 
 import { Arrow, Reveal, useInView } from "./Chrome";
-import { isPilot, metrics, roadmap, stations, team, yearly } from "@/data/landing";
+import {
+  deltas,
+  isPilot,
+  metrics,
+  roadmap,
+  stations,
+  team,
+  yearly,
+  type Delta,
+} from "@/data/landing";
 
 /* ------------------------------------------------------------------ Hero */
 export function Hero() {
@@ -21,9 +30,10 @@ export function Hero() {
         </div>
         <h1>Read the salt 72&nbsp;hours ahead.</h1>
         <p className="hero-lede">
-          Mekong Rice Weather Oracle is the Bản Sao Số AI (AI Digital Twin) built by NUTRIX AI for
-          the Hàm Luông and Cổ Chiên estuaries. It forecasts river salinity every two hours and
-          tells gate keepers when water is fresh enough to let into the rice fields.
+          Mekong Rice Weather Oracle is the Bản Sao Số AI (AI Digital Twin) built by NUTRIX AI,
+          starting in the Hàm Luông and Cổ Chiên estuaries. It forecasts river salinity every two
+          hours and tells gate keepers when water is fresh enough to let into the rice fields. Next:
+          Asia’s other rice deltas.
         </p>
         <div className="hero-actions">
           <a className="btn btn-solid" href="#forecast">
@@ -501,6 +511,11 @@ export function Sources() {
               team.
             </li>
             <li>
+              <b>Asian deltas:</b> VOA (5 Nov 2021); Tomkratoke et al., HESS 29 (2025); JIRCAS
+              (2020); SRDI (2010) via Salehin et al. (2018); Science News (24 Sep 2021). Base map:
+              Natural Earth.
+            </li>
+            <li>
               <b>Photos:</b> Lusi Lindwurm (CC BY-SA 4.0) and Dragfyre (CC BY-SA 3.0), Wikimedia
               Commons; cropped.
             </li>
@@ -519,6 +534,9 @@ export function Sources() {
               installed.
             </li>
             <li>
+              <b>Asia rollout:</b> a plan. Only the Mekong pilot is under way.
+            </li>
+            <li>
               <b>Weather inputs:</b> planned; the current model uses salinity history, tide cycles
               and river flow only.
             </li>
@@ -528,6 +546,133 @@ export function Sources() {
             </li>
           </ul>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------- Vision: Asia's rice deltas */
+const statusTone: Record<Delta["status"], string> = {
+  Pilot: "var(--fresh)",
+  Next: "var(--salt)",
+  Vision: "var(--text-3)",
+};
+
+export function Asia() {
+  const [sel, setSel] = useState(deltas[0]!.id);
+  const active = deltas.find((d) => d.id === sel) ?? deltas[0]!;
+  return (
+    <section className="sec asia" id="asia">
+      <div className="wrap">
+        <div className="sec-head">
+          <div>
+            <p className="label sec-kicker">Vision · beyond the Mekong</p>
+            <h2 className="sec-title">One salt problem, many rice deltas</h2>
+            <p className="sec-lede">
+              Asia’s rice grows on low river deltas that the sea reaches in every dry season. The
+              Bản Sao Số AI runs on free global data (Sentinel-2 imagery, Copernicus terrain, tide
+              cycles) plus local salinity stations, so the same recipe can move from one delta to
+              the next.
+            </p>
+          </div>
+          <div className="asia-stats">
+            <div>
+              <b>&gt;90%</b>
+              <span>of the world’s rice is grown in Asia</span>
+            </div>
+            <div>
+              <b>3.5 bn</b>
+              <span>people get 20% or more of their calories from rice</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="asia-grid">
+          <Reveal className="asia-map">
+            <img
+              src="/img/asia-deltas-map.svg"
+              alt="Map of South and Southeast Asia from Bangladesh to southern Vietnam with five rice deltas marked"
+              loading="lazy"
+            />
+            {deltas.map((d, i) => (
+              <button
+                key={d.id}
+                type="button"
+                className={`pin pin-${d.side}${d.id === sel ? " is-on" : ""}`}
+                style={{
+                  left: `${d.pin[0]}%`,
+                  top: `${d.pin[1]}%`,
+                  ["--tone" as string]: statusTone[d.status],
+                }}
+                onClick={() => setSel(d.id)}
+                aria-pressed={d.id === sel}
+                aria-label={`${d.name}, ${d.country}`}
+              >
+                <i aria-hidden="true" />
+                <span>
+                  {String(i + 1).padStart(2, "0")} {d.name}
+                </span>
+              </button>
+            ))}
+            <span className="map-credit">Base map: Natural Earth</span>
+          </Reveal>
+
+          <div className="asia-side">
+            <div className="asia-detail" aria-live="polite">
+              <span
+                className="tag"
+                style={{ borderColor: statusTone[active.status], color: statusTone[active.status] }}
+              >
+                {active.status === "Pilot"
+                  ? "Pilot · dry season 2027"
+                  : active.status === "Next"
+                    ? "Next · planned"
+                    : "Vision · planned"}
+              </span>
+              <h3>
+                {active.name}
+                <small>{active.country}</small>
+              </h3>
+              <p>{active.fact}</p>
+              <cite>{active.source}</cite>
+            </div>
+            <table className="manifest mini asia-list">
+              <thead>
+                <tr>
+                  <th>Delta</th>
+                  <th>Country</th>
+                  <th className="num">Stage</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deltas.map((d, i) => (
+                  <tr
+                    key={d.id}
+                    className={d.id === sel ? "is-on" : undefined}
+                    onClick={() => setSel(d.id)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <td className="first">
+                      <button type="button" className="row-btn" onClick={() => setSel(d.id)}>
+                        <span className="mono muted">{String(i + 1).padStart(2, "0")}</span>{" "}
+                        {d.name}
+                      </button>
+                    </td>
+                    <td className="muted">{d.country}</td>
+                    <td className="num">
+                      <span className="status-dot" style={{ background: statusTone[d.status] }} />
+                      {d.status}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className="note">
+          Only the Mekong pilot is under way. The other deltas are a plan: no partner in those
+          countries yet. Rice figures: Science News, 24 Sep 2021.
+        </p>
       </div>
     </section>
   );

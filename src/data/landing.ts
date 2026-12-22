@@ -70,12 +70,78 @@ export const featureNames: Record<string, string> = {
   tg_sn_c: "Spring–neap cycle (14.8 d)",
 };
 
+export type Delta = {
+  id: string;
+  name: string;
+  country: string;
+  pin: [number, number];
+  fact: string;
+  source: string;
+  status: "Pilot" | "Next" | "Vision";
+  side: "left" | "right";
+};
+
+/** Asian rice deltas facing salt intrusion. Positions are % of the base map (Natural Earth, Mercator). */
+export const deltas: Delta[] = [
+  {
+    id: "mekong",
+    name: "Mekong",
+    country: "Vietnam",
+    pin: [80, 76.19],
+    fact: "In Dec 2019 the 4 g/L salt line reached km 57 up the Hàm Luông and Cổ Chiên, 17–22 km deeper than in 2015.",
+    source: "Southern Institute of Water Resources Research, bulletin 30 Dec 2019",
+    status: "Pilot",
+    side: "right",
+  },
+  {
+    id: "cambodia",
+    name: "Cambodian coast",
+    country: "Cambodia",
+    pin: [70, 73.16],
+    fact: "About 450 km of coast from Kep to Koh Kong. Farmers in Preah Sihanouk and Kampot lost rice to seawater, and the climate change department said there was no data on salt intrusion.",
+    source: "VOA, 5 Nov 2021",
+    status: "Next",
+    side: "left",
+  },
+  {
+    id: "chao",
+    name: "Chao Phraya",
+    country: "Thailand",
+    pin: [59.11, 61.58],
+    fact: "Five extreme salinity events in the lower river between 2015 and 2021, including Dec 2019 – Jan 2020.",
+    source: "Tomkratoke et al., Hydrology and Earth System Sciences 29, 2025",
+    status: "Vision",
+    side: "left",
+  },
+  {
+    id: "ayey",
+    name: "Ayeyarwady",
+    country: "Myanmar",
+    pin: [40, 50.28],
+    fact: "Salt reached about 80 km up the Pathein River by March; the 1 ppt line marked where rice was and was not grown, mapped with Sentinel-2.",
+    source: "JIRCAS research result 2020",
+    status: "Vision",
+    side: "right",
+  },
+  {
+    id: "ganges",
+    name: "Ganges–Brahmaputra",
+    country: "Bangladesh",
+    pin: [20, 25.45],
+    fact: "1.05 million ha of land in Khulna and Barisal divisions salt-affected in 2009, up from 0.83 million ha in 1973.",
+    source: "SRDI 2010, cited in Salehin et al. 2018 (Springer)",
+    status: "Vision",
+    side: "right",
+  },
+];
+
 export const navItems = [
   { label: "Challenge", href: "#challenge" },
   { label: "Network", href: "#network" },
   { label: "Forecast", href: "#forecast" },
   { label: "Record", href: "#record" },
   { label: "Digital twin", href: "#twin" },
+  { label: "Asia", href: "#asia" },
   { label: "Roadmap", href: "#roadmap" },
   { label: "Team", href: "#team" },
 ];
@@ -119,10 +185,10 @@ export const roadmap = [
   },
   {
     phase: "05",
-    name: "Scale",
+    name: "Scale across Asia",
     window: "After pilot",
     scope:
-      "More stations across the delta, then the same free-data recipe in other Asian rice deltas.",
+      "More stations across the Mekong Delta, then the Cambodian coast, then the Chao Phraya, Ayeyarwady and Ganges–Brahmaputra deltas.",
     status: "Vision",
     tone: "var(--text-3)",
   },

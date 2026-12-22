@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Footer, Header } from "@/components/landing/Chrome";
 import { ForecastReplay, RecordTable, ZoomCarousel } from "@/components/landing/Interactive";
 import {
+  Asia,
   Challenge,
   Hero,
   Mission,
@@ -46,6 +47,7 @@ function Index() {
         <RecordTable />
         <ZoomCarousel />
         <System />
+        <Asia />
         <Roadmap />
         <Team />
         <Sources />
