@@ -507,8 +507,8 @@ export function Sources() {
               bulletin, 10 Mar 2026.
             </li>
             <li>
-              <b>Satellite views:</b> Copernicus Sentinel-2 L2A, February 2020, processed by the
-              team.
+              <b>Satellite views:</b> Copernicus Sentinel-2 L2A (Feb 2020 for the pilot; Dec 2025 –
+              Mar 2026 for the other deltas), processed by the team.
             </li>
             <li>
               <b>Asian deltas:</b> VOA (5 Nov 2021); Tomkratoke et al., HESS 29 (2025); JIRCAS
@@ -517,7 +517,7 @@ export function Sources() {
             </li>
             <li>
               <b>Photos:</b> Lusi Lindwurm (CC BY-SA 4.0) and Dragfyre (CC BY-SA 3.0), Wikimedia
-              Commons; cropped.
+              Commons; Kabiur Rahman Riyad (Unsplash License); cropped.
             </li>
           </ul>
         </div>
@@ -560,7 +560,13 @@ const statusTone: Record<Delta["status"], string> = {
 
 export function Asia() {
   const [sel, setSel] = useState(deltas[0]!.id);
+  const [view, setView] = useState<"sat" | "photo">("sat");
   const active = deltas.find((d) => d.id === sel) ?? deltas[0]!;
+  const pick = (id: string) => {
+    setSel(id);
+    setView("sat");
+  };
+  const showPhoto = view === "photo" && active.photo;
   return (
     <section className="sec asia" id="asia">
       <div className="wrap">
@@ -604,7 +610,7 @@ export function Asia() {
                   top: `${d.pin[1]}%`,
                   ["--tone" as string]: statusTone[d.status],
                 }}
-                onClick={() => setSel(d.id)}
+                onClick={() => pick(d.id)}
                 aria-pressed={d.id === sel}
                 aria-label={`${d.name}, ${d.country}`}
               >
@@ -619,6 +625,34 @@ export function Asia() {
 
           <div className="asia-side">
             <div className="asia-detail" aria-live="polite">
+              <figure className="asia-shot">
+                <img
+                  key={showPhoto ? active.photo!.img : active.sat.img}
+                  src={showPhoto ? active.photo!.img : active.sat.img}
+                  alt={
+                    showPhoto
+                      ? active.photo!.caption
+                      : `Sentinel-2 satellite view of the ${active.name} area, ${active.country}`
+                  }
+                  loading="lazy"
+                />
+                {active.photo && (
+                  <div className="tabs asia-tabs" role="tablist" aria-label="Image type">
+                    <button role="tab" aria-selected={!showPhoto} onClick={() => setView("sat")}>
+                      Satellite
+                    </button>
+                    <button role="tab" aria-selected={!!showPhoto} onClick={() => setView("photo")}>
+                      Ground
+                    </button>
+                  </div>
+                )}
+                <figcaption>
+                  <span className="tag tag-real">Real {showPhoto ? "photo" : "data"}</span>
+                  {showPhoto
+                    ? `${active.photo!.caption} · ${active.photo!.credit}`
+                    : active.sat.credit}
+                </figcaption>
+              </figure>
               <span
                 className="tag"
                 style={{ borderColor: statusTone[active.status], color: statusTone[active.status] }}
@@ -649,11 +683,12 @@ export function Asia() {
                   <tr
                     key={d.id}
                     className={d.id === sel ? "is-on" : undefined}
-                    onClick={() => setSel(d.id)}
+                    onClick={() => pick(d.id)}
                     style={{ cursor: "pointer" }}
                   >
                     <td className="first">
-                      <button type="button" className="row-btn" onClick={() => setSel(d.id)}>
+                      <button type="button" className="row-btn" onClick={() => pick(d.id)}>
+                        <img className="asia-thumb" src={d.sat.img} alt="" loading="lazy" />
                         <span className="mono muted">{String(i + 1).padStart(2, "0")}</span>{" "}
                         {d.name}
                       </button>

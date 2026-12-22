@@ -79,6 +79,10 @@ export type Delta = {
   source: string;
   status: "Pilot" | "Next" | "Vision";
   side: "left" | "right";
+  /** Real Copernicus Sentinel-2 true-colour view, processed by the team. */
+  sat: { img: string; credit: string };
+  /** Ground photo, only where its place is confirmed and its licence allows reuse. */
+  photo?: { img: string; caption: string; credit: string };
 };
 
 /** Asian rice deltas facing salt intrusion. Positions are % of the base map (Natural Earth, Mercator). */
@@ -92,6 +96,15 @@ export const deltas: Delta[] = [
     source: "Southern Institute of Water Resources Research, bulletin 30 Dec 2019",
     status: "Pilot",
     side: "right",
+    sat: {
+      img: "/img/asia/mekong-s2.jpg",
+      credit: "Hàm Luông and Cổ Chiên mouths · Sentinel-2 L2A, Feb 2020",
+    },
+    photo: {
+      img: "/img/field-can-tho.jpg",
+      caption: "Ripening rice beside a canal, Cần Thơ",
+      credit: "Dragfyre, Wikimedia Commons, CC BY-SA 3.0",
+    },
   },
   {
     id: "cambodia",
@@ -102,6 +115,7 @@ export const deltas: Delta[] = [
     source: "VOA, 5 Nov 2021",
     status: "Next",
     side: "left",
+    sat: { img: "/img/asia/cambodia-s2.jpg", credit: "Kampot coast · Sentinel-2 L2A, 7 Dec 2025" },
   },
   {
     id: "chao",
@@ -112,6 +126,10 @@ export const deltas: Delta[] = [
     source: "Tomkratoke et al., Hydrology and Earth System Sciences 29, 2025",
     status: "Vision",
     side: "left",
+    sat: {
+      img: "/img/asia/chao-s2.jpg",
+      credit: "Lower Chao Phraya, Samut Prakan · Sentinel-2 L2A, 1 Mar 2026",
+    },
   },
   {
     id: "ayey",
@@ -122,6 +140,10 @@ export const deltas: Delta[] = [
     source: "JIRCAS research result 2020",
     status: "Vision",
     side: "right",
+    sat: {
+      img: "/img/asia/ayey-s2.jpg",
+      credit: "Ayeyarwady delta mouths · Sentinel-2 L2A, 29 Mar 2026",
+    },
   },
   {
     id: "ganges",
@@ -132,6 +154,15 @@ export const deltas: Delta[] = [
     source: "SRDI 2010, cited in Salehin et al. 2018 (Springer)",
     status: "Vision",
     side: "right",
+    sat: {
+      img: "/img/asia/ganges-s2.jpg",
+      credit: "Khulna coastal polders · Sentinel-2 L2A, 14 Feb 2026",
+    },
+    photo: {
+      img: "/img/asia/ganges-photo.jpg",
+      caption: "Rice planting beside the Brahmaputra, Chilmari (northern Bangladesh)",
+      credit: "Kabiur Rahman Riyad, Unsplash License",
+    },
   },
 ];
 
