@@ -78,16 +78,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NUTRIX AI — Predict Today. Protect Tomorrow." },
+      { title: "Mekong Rice Weather Oracle · NUTRIX AI" },
       {
         name: "description",
-        content: "NUTRIX AI is an AI-powered Digital Twin concept for climate adaptation and rice farming in Vietnam's Mekong Delta.",
+        content:
+          "NUTRIX AI's Bản Sao Số AI (AI Digital Twin) forecasts river salinity in the Mekong Delta so sluice gates take in fresh water for rice.",
       },
       { name: "author", content: "NUTRIX AI" },
-      { property: "og:title", content: "NUTRIX AI — Predict Today. Protect Tomorrow." },
+      { property: "og:title", content: "Mekong Rice Weather Oracle · NUTRIX AI" },
       {
         property: "og:description",
-        content: "An AI-powered Digital Twin concept for climate adaptation and rice farming in Vietnam's Mekong Delta.",
+        content:
+          "An AI-powered Digital Twin concept for climate adaptation and rice farming in Vietnam's Mekong Delta.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -101,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
