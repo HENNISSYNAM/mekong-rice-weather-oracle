@@ -527,7 +527,8 @@ export function Sources() {
             <li>
               <b>Images tagged “Illustration”:</b> renders of the Bản Sao Số AI. Salt colours
               between stations are interpolated; the rice plant and gate section are drawn from
-              published descriptions.
+              published descriptions. The ground views of Cambodia, Thailand and Myanmar are drawn
+              by the team because no licensed photo with a confirmed place was found.
             </li>
             <li>
               <b>Buoys, gate stations and text alerts:</b> a planned design, not yet built or
@@ -642,12 +643,16 @@ export function Asia() {
                       Satellite
                     </button>
                     <button role="tab" aria-selected={!!showPhoto} onClick={() => setView("photo")}>
-                      Ground
+                      {active.photo.illus ? "Ground · illustration" : "Ground"}
                     </button>
                   </div>
                 )}
                 <figcaption>
-                  <span className="tag tag-real">Real {showPhoto ? "photo" : "data"}</span>
+                  {showPhoto && active.photo!.illus ? (
+                    <span className="tag tag-illus">Illustration</span>
+                  ) : (
+                    <span className="tag tag-real">Real {showPhoto ? "photo" : "data"}</span>
+                  )}
                   {showPhoto
                     ? `${active.photo!.caption} · ${active.photo!.credit}`
                     : active.sat.credit}

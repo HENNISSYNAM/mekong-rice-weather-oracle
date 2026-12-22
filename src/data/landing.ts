@@ -81,8 +81,8 @@ export type Delta = {
   side: "left" | "right";
   /** Real Copernicus Sentinel-2 true-colour view, processed by the team. */
   sat: { img: string; credit: string };
-  /** Ground photo, only where its place is confirmed and its licence allows reuse. */
-  photo?: { img: string; caption: string; credit: string };
+  /** Ground view: a licensed photo whose place is confirmed, or a team illustration (illus: true). */
+  photo?: { img: string; caption: string; credit: string; illus?: boolean };
 };
 
 /** Asian rice deltas facing salt intrusion. Positions are % of the base map (Natural Earth, Mercator). */
@@ -116,6 +116,12 @@ export const deltas: Delta[] = [
     status: "Next",
     side: "left",
     sat: { img: "/img/asia/cambodia-s2.jpg", credit: "Kampot coast · Sentinel-2 L2A, 7 Dec 2025" },
+    photo: {
+      img: "/img/asia/cambodia-illus.jpg",
+      caption: "Sea dyke, salt-crusted and burnt paddies behind it",
+      credit: "Illustration by the NUTRIX AI team, not a photo",
+      illus: true,
+    },
   },
   {
     id: "chao",
@@ -130,6 +136,12 @@ export const deltas: Delta[] = [
       img: "/img/asia/chao-s2.jpg",
       credit: "Lower Chao Phraya, Samut Prakan · Sentinel-2 L2A, 1 Mar 2026",
     },
+    photo: {
+      img: "/img/asia/chao-illus.jpg",
+      caption: "Paddies and an irrigation canal off the lower river",
+      credit: "Illustration by the NUTRIX AI team, not a photo",
+      illus: true,
+    },
   },
   {
     id: "ayey",
@@ -143,6 +155,12 @@ export const deltas: Delta[] = [
     sat: {
       img: "/img/asia/ayey-s2.jpg",
       credit: "Ayeyarwady delta mouths · Sentinel-2 L2A, 29 Mar 2026",
+    },
+    photo: {
+      img: "/img/asia/ayey-illus.jpg",
+      caption: "Nipa palms on the estuary bank, fallow paddies in the dry season",
+      credit: "Illustration by the NUTRIX AI team, not a photo",
+      illus: true,
     },
   },
   {
